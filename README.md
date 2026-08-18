@@ -9,6 +9,19 @@ The `kobackupdec` is a Python3 script aimed to decrypt Huawei *HiSuite* or *KoBa
 
 On 1.1.2021 the script will get its _end of life_ status. It was needed two years ago to overcome issues for some Huawei devices' forensics acquisitions. Now commercial forensics solutions include the very same capabilities, and much more: there are no more reasons to maintain it. We've got messages from guys using this script to manage theirs backups: we do not recommend it, and we did not write it for this reason. Anyhow we're happy some of you did find it useful, and we thank you for the feedback. We shared it to the community, trying to give back something: if someone has any interest in maintaining it, please let us know so we can include a link to the project. 
 
+
+## HiSuite PMS split application data
+
+This version also recognizes newer HiSuite/LocalBackup application-data
+packages stored as `<package>.tar.0`, `<package>.tar.1`, ... when the matching
+`BackupFileModuleInfo` entry has `isPmsSplit=true`.
+
+Support was validated against a HiSuite/LocalBackup 14.7.0.240 backup
+(`backupVersion=31`). Each split part uses PBKDF2-HMAC-SHA256 (10,000
+iterations, 32-byte key) and AES-256-GCM. The final 16 bytes of each part are
+the GCM authentication tag. With `-e`, the reconstructed TAR is extracted to
+`data/data/<package>/`; without `-e`, it is saved as `data/data/<package>.tar`.
+
 ## Usage
 
 The script *assumes* that backups are encrypted with a user-provided password. Actually it does not support the HiSuite _self_ generated password, when the user does not provide its own.
